@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="PC Builder and Price Comparison System - Build, compare and save your custom PC.">
+
+    <meta name="author" content="PC Forge">
+
+    <title>PC Forge | PC Builder & Price Comparison</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Main CSS -->
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         TOP NAVIGATION BAR
+    ====================================================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-mark">
+                PC
+            </div>
+
+            <div class="brand-text">
+                <strong>PC Forge</strong>
+                <small>Builder & Price Compare</small>
+            </div>
+
+        </div>
+
+
+        <div class="top-actions">
+
+            <button
+                id="saveBuildBtn"
+                class="btn primary">
+                💾 Save Build
+            </button>
+
+            <button
+                id="savedBtn"
+                class="btn ghost">
+                Saved Builds
+                <span id="savedCount">0</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MAIN APPLICATION LAYOUT
+    ====================================================== -->
+
+    <main class="layout">
+
+
+        <!-- =================================================
+             LEFT SIDEBAR
+        ================================================== -->
+
+        <aside class="sidebar">
+
+            <div class="side-title">
+                COMPONENTS
+            </div>
+
+
+            <!-- Category Navigation -->
+
+            <nav
+                id="categoryNav"
+                class="category-nav">
+
+                <!-- JavaScript will load categories here -->
+
+            </nav>
+
+
+            <!-- Budget Card -->
+
+            <div class="side-card">
+
+                <div class="muted">
+                    BUILD TOTAL
+                </div>
+
+                <div
+                    id="sideTotal"
+                    class="side-total">
+                    ৳0
+                </div>
+
+                <div class="progress">
+
+                    <i
+                        id="budgetProgress">
+                    </i>
+
+                </div>
+
+                <small>
+                    Demo budget: ৳200,000
+                </small>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <section class="content">
+
+
+            <!-- =================================================
+                 HERO SECTION
+            ================================================== -->
+
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        UNIVERSITY PROJECT • 2026
+                    </span>
+
+                    <h1>
+                        Build your
+                        <span>perfect PC</span>
+                    </h1>
+
+                    <p>
+                        Choose compatible components, compare prices,
+                        calculate your total budget and save your
+                        custom PC build in one professional dashboard.
+                    </p>
+
+
+                    <div class="hero-actions">
+
+                        <button
+                            class="btn primary"
+                            onclick="scrollToStore()">
+                            Start Building →
+                        </button>
+
+                        <button
+                            class="btn ghost"
+                            onclick="showCompatibility()">
+                            Check Compatibility
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-orb">
+                    ⚙️
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 BUILD SUMMARY
+            ================================================== -->
+
+            <section
+                id="builder"
+                class="panel">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            YOUR CONFIGURATION
+                        </span>
+
+                        <h2>
+                            Build Summary
+                        </h2>
+
+                    </div>
+
+
+                    <button
+                        class="btn danger"
+                        onclick="clearBuild()">
+
+                        Clear All
+
+                    </button>
+
+                </div>
+
+
+                <!--
+                    JavaScript will create
+                    CPU, GPU, RAM etc. cards here.
+                -->
+
+                <div
+                    id="buildGrid"
+                    class="build-grid">
+
+                    <!-- Dynamic Build Cards -->
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 COMPATIBILITY SECTION
+            ================================================== -->
+
+            <section
+                id="compatibility"
+                class="panel">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            SMART CHECK
+                        </span>
+
+                        <h2>
+                            Compatibility
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        id="compatBadge"
+                        class="badge neutral">
+
+                        Waiting for parts
+
+                    </div>
+
+                </div>
+
+
+                <!-- Compatibility Results -->
+
+                <div
+                    id="compatList"
+                    class="compat-list">
+
+                    <div class="empty">
+
+                        Select components to run
+                        automatic compatibility checks.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 PRODUCT STORE
+            ================================================== -->
+
+            <section
+                id="store"
+                class="panel">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            PRODUCT STORE
+                        </span>
+
+                        <h2>
+                            Choose Components
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Search / Filter / Sort -->
+
+                <div class="toolbar">
+
+
+                    <!-- Search -->
+
+                    <input
+                        type="text"
+                        id="search"
+                        class="search"
+                        placeholder="🔎 Search product, brand, model...">
+
+
+                    <!-- Sorting -->
+
+                    <select id="sort">
+
+                        <option value="default">
+                            Sort: Recommended
+                        </option>
+
+                        <option value="low">
+                            Price: Low → High
+                        </option>
+
+                        <option value="high">
+                            Price: High → Low
+                        </option>
+
+                        <option value="rating">
+                            Rating
+                        </option>
+
+                    </select>
+
+
+                    <!-- Category Filter -->
+
+                    <select id="filter">
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Product Cards -->
+
+                <div
+                    id="products"
+                    class="products">
+
+                    <!--
+                        JavaScript will generate
+                        all product cards here.
+                    -->
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 PRODUCT COMPARISON
+            ================================================== -->
+
+            <section
+                id="compare"
+                class="panel">
+
+                <div class="section-head">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            PRICE ANALYSIS
+                        </span>
+
+                        <h2>
+                            Compare Selected
+                        </h2>
+
+                    </div>
+
+
+                    <button
+                        class="btn ghost"
+                        onclick="clearCompare()">
+
+                        Clear
+
+                    </button>
+
+                </div>
+
+
+                <!-- Comparison Area -->
+
+                <div
+                    id="compareArea"
+                    class="compare-empty">
+
+                    Use "Compare" on products to see
+                    a side-by-side price/spec comparison.
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             RIGHT BUILD SUMMARY SIDEBAR
+        ================================================== -->
+
+        <aside class="summary">
+
+
+            <!-- Summary Header -->
+
+            <div class="summary-head">
+
+                <span>
+                    BUILD SUMMARY
+                </span>
+
+                <span class="live">
+                    ● LIVE
+                </span>
+
+            </div>
+
+
+            <!-- Selected Components -->
+
+            <div
+                id="summaryItems"
+                class="summary-items">
+
+                <div
+                    class="empty"
+                    style="padding:18px 0">
+
+                    No components selected.
+
+                </div>
+
+            </div>
+
+
+            <!-- Total Price -->
+
+            <div class="total-box">
+
+                <div>
+                    Total Estimated Price
+                </div>
+
+                <strong id="total">
+                    ৳0
+                </strong>
+
+                <small>
+                    Bangladesh Taka • demo data
+                </small>
+
+            </div>
+
+
+            <!-- Save Build -->
+
+            <button
+                class="btn primary wide"
+                onclick="saveBuild()">
+
+                💾 Save This Build
+
+            </button>
+
+
+            <!-- Add Components -->
+
+            <button
+                class="btn ghost wide"
+                onclick="scrollToStore()">
+
+                ＋ Add Components
+
+            </button>
+
+
+        </aside>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         SAVED BUILDS MODAL
+    ====================================================== -->
+
+    <div
+        id="modal"
+        class="modal">
+
+
+        <div class="modal-card">
+
+
+            <!-- Close Button -->
+
+            <button
+                class="modal-close"
+                onclick="closeModal()">
+
+                ×
+
+            </button>
+
+
+            <h2>
+                Saved Builds
+            </h2>
+
+
+            <!-- Saved Build List -->
+
+            <div
+                id="savedList"
+                class="saved-list">
+
+                <!-- JavaScript will load saved builds -->
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         TOAST NOTIFICATION
+    ====================================================== -->
+
+    <div
+        id="toast"
+        class="toast">
+
+        <!-- JavaScript notification -->
+
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+        <script src="script.js"></script>
+
+</body>
+
+</html>
